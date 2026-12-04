@@ -304,7 +304,394 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 48px;color:var(--muted);fon
 <li><p><strong>Reporting:</strong> showing model, data, cost, value and adoption metrics, not only schedule and budget.</p></li>
 <li><p><strong>Adoption and change:</strong> making sure people trust and use the solution once it is live.</p></li>
 </ul>
+<p><em>Section 2.3 explains how to check each of these and reach a conclusion.</em></p>
 <aside class="note"><p class="note-title">A typical week for an AI PM (illustrative)</p><p>Monday: sprint review with the data science team; experiment 4 raised precision from 82% to 86%. Agree what to try next.</p><p>Tuesday: chase the client’s IT team for access to a second year of historic data, which is blocking experiment 5.</p><p>Wednesday: workshop with the business owner to decide what the model should do when it is unsure (send to human review).</p><p>Thursday: review cloud spend, which is 15% over forecast because of extra training runs; agree a cap with the tech lead.</p><p>Friday: weekly status report to the client — overall Amber because precision is still below the 90% target, with a decision request on extending the PoC by two weeks.</p></aside>
+<h2 id="how-to-check-each-responsibility-and-reach-a-conclusion">2.3 How to check each responsibility and reach a conclusion</h2>
+<p>Each responsibility from section 2.2 follows the same pattern: the checks to make, how to carry out each check, and the point at which you can conclude it passes. Each ends with the decisions available to you and an example from the invoice AI case study in Appendix A.</p>
+<p><em>The thresholds shown are illustrative rules of thumb. On a real project, agree the actual thresholds with the sponsor at kickoff and write them into the charter, so that conclusions are based on evidence and are not debated later.</em></p>
+<h3 id="problem-framing-is-ai-the-right-tool">1. Problem framing: is AI the right tool?</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 44%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Check</strong></th>
+<th><strong>How to check</strong></th>
+<th><strong>You can conclude yes when</strong></th>
+</tr>
+<tr class="odd">
+<td>The problem is clear and measurable</td>
+<td>Run a short workshop and write one sentence: “Reduce [measure] from [baseline] to [target] by [date].” Measure the baseline from real data.</td>
+<td>A baseline number exists and the business owner has agreed the target in writing</td>
+</tr>
+<tr class="header">
+<td>The task suits AI</td>
+<td>Score four questions: Is it high volume? Does it need judgement that rules cannot capture? Are there many past examples? Can the business tolerate some errors if they are caught?</td>
+<td>At least three answers are yes, including “some errors are tolerable”</td>
+</tr>
+<tr class="odd">
+<td>A simpler option will not do</td>
+<td>Ask whether rules, a form, workflow automation or a report could solve most of the problem. Roughly estimate the cost and benefit of the simple option and the AI option.</td>
+<td>The AI option delivers clearly more value than the simple option for its extra cost and risk</td>
+</tr>
+<tr class="header">
+<td>The value is worth it</td>
+<td>Estimate benefit as volume × time saved per item × cost per hour, and compare it with a rough three-year cost that includes running costs.</td>
+<td>Estimated benefit is at least two to three times the estimated cost</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p>Possible conclusions: proceed to discovery; use a simpler, non-AI solution; or park the idea until the value can be measured.</p>
+<p><em>Example: 20,000 invoices a month, coding needs judgement across hundreds of vendor formats, three years of coded history exist, and errors are acceptable if staff review uncertain cases. Rules were tried previously and broke on new formats. Conclusion: proceed to discovery.</em></p>
+<h3 id="feasibility-and-data-readiness-can-it-be-done-with-this-data">2. Feasibility and data readiness: can it be done with this data?</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 44%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Check</strong></th>
+<th><strong>How to check</strong></th>
+<th><strong>You can conclude yes when</strong></th>
+</tr>
+<tr class="odd">
+<td>Enough data exists</td>
+<td>Build a data inventory with the client’s IT team: source, record count, date range, and whether the correct answers (labels) are recorded.</td>
+<td>The data scientist confirms the volume of labelled examples is enough for the approach</td>
+</tr>
+<tr class="header">
+<td>Access and legal use are approved</td>
+<td>Confirm the data owner, the contract terms, the legal basis for use (for example under India’s DPDP Act or GDPR), and that the work runs in an approved environment.</td>
+<td>Written approval exists from the data owner and privacy or legal</td>
+</tr>
+<tr class="odd">
+<td>Quality is acceptable</td>
+<td>Profile a sample: percentage of missing key fields, duplicates and obvious errors. Ask two domain experts to label the same 100 records and compare their answers.</td>
+<td>Missing key fields under about 10%, and the two experts agree on about 90% of records</td>
+</tr>
+<tr class="header">
+<td>Data represents reality</td>
+<td>Compare the sample with the real workload by segment: vendors, regions, document formats, time periods.</td>
+<td>Every major segment appears in the data in roughly realistic proportions</td>
+</tr>
+<tr class="odd">
+<td>There is a signal to learn from</td>
+<td>Ask the data scientist for a quick baseline model in one to two weeks.</td>
+<td>The baseline is clearly better than chance and close enough to the target to make improvement plausible</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p>Possible conclusions: go; go with conditions (a data remediation plan with owners and dates); reshape the scope to the data that is good enough; or stop.</p>
+<p><em>Example: vendor ID is missing in 12% of records and handwritten invoices are under-represented. Conclusion: go with conditions — the client fills vendor IDs from the ERP by week 4, and handwritten invoices are excluded from the PoC scope.</em></p>
+<h3 id="success-criteria-will-we-know-whether-it-worked">3. Success criteria: will we know whether it worked?</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 44%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Check</strong></th>
+<th><strong>How to check</strong></th>
+<th><strong>You can conclude yes when</strong></th>
+</tr>
+<tr class="odd">
+<td>A business measure has a baseline and target</td>
+<td>Measure the current process for two to four weeks before the project starts (time, cost, error rate).</td>
+<td>The baseline is measured, not estimated, and the target is agreed</td>
+</tr>
+<tr class="header">
+<td>The model target links to the business target</td>
+<td>Work backwards: what automation rate and accuracy are needed to achieve the business target? Compare the business cost of false alarms with the cost of misses to decide whether precision or recall matters more.</td>
+<td>The team can explain in one sentence how hitting the model target delivers the business target</td>
+</tr>
+<tr class="odd">
+<td>The test method is fair</td>
+<td>Agree a held-back test set chosen with the client, frozen before modelling starts, never used for training, and scored the same way every time.</td>
+<td>The test set, scoring method and who scores it are written down</td>
+</tr>
+<tr class="header">
+<td>Errors have a plan</td>
+<td>Ask the business owner what should happen when the AI is wrong or unsure. Design the fallback (for example, confidence threshold and human review).</td>
+<td>The fallback process is agreed and costed</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p>Simple test for good criteria: could a neutral person decide pass or fail from the test results alone, without debate? If not, the criteria need tightening.</p>
+<p><em>Example: “Reduce manual coding hours by 40%” is linked to “auto-code at least 60% of invoices with at least 90% precision on a frozen 2,000-invoice test set; invoices below the confidence threshold go to an AP clerk.”</em></p>
+<h3 id="staged-delivery-should-we-move-to-the-next-stage">4. Staged delivery: should we move to the next stage?</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 44%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Check</strong></th>
+<th><strong>How to check</strong></th>
+<th><strong>You can conclude yes when</strong></th>
+</tr>
+<tr class="odd">
+<td>Exit criteria are met</td>
+<td>Prepare a gate pack: each criterion, its target, the actual result, and the evidence (for example, the evaluation report on the test set).</td>
+<td>Every must-have criterion is met with evidence</td>
+</tr>
+<tr class="header">
+<td>Cost and schedule are under control</td>
+<td>Calculate CPI and SPI including compute costs (see section 5.10) and the forecast cost to complete the next stage.</td>
+<td>The forecast is within the approved budget or a revised budget is approved</td>
+</tr>
+<tr class="odd">
+<td>No blocking risk is open</td>
+<td>Review the risk register and the Responsible AI checklist.</td>
+<td>No High risk lacks an owner and mitigation, and no Responsible AI must-have is open</td>
+</tr>
+<tr class="header">
+<td>The business still wants it</td>
+<td>Ask the sponsor whether priorities, benefits or constraints have changed.</td>
+<td>The sponsor confirms the business case still holds</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p>Decision options: Go (all criteria met); Go with conditions (a minor gap with a dated plan); Extend once (a clear hypothesis, a time-box and a cost cap — allow only one extension); Pivot (narrow the scope, or use the AI as an assistant rather than for automation); Stop (no credible path to the target, or the value has gone). Record the decision, the reason and the owner in a decision log.</p>
+<p><em>Example: at week 7, precision was 86% against a 90% target. Error analysis showed one vendor group caused most errors. The sponsor chose to pivot: exclude that group from automation. Precision reached 91% and the gate was passed.</em></p>
+<h3 id="team-coordination-is-work-flowing-between-roles">5. Team coordination: is work flowing between roles?</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 44%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Check</strong></th>
+<th><strong>How to check</strong></th>
+<th><strong>You can conclude yes when</strong></th>
+</tr>
+<tr class="odd">
+<td>Every deliverable has an owner</td>
+<td>Review the RACI at kickoff and at each stage: one Accountable person per deliverable.</td>
+<td>No deliverable has zero or multiple Accountable people</td>
+</tr>
+<tr class="header">
+<td>Dependencies are visible</td>
+<td>Keep a dependency log with dates: data from client IT, labels from domain experts, environments from the platform team.</td>
+<td>Every dependency has an owner and a date</td>
+</tr>
+<tr class="odd">
+<td>Blockers are cleared quickly</td>
+<td>Track blocker age (days open) and ask each role weekly: “What are you waiting for, and from whom?”</td>
+<td>No blocker stays open more than about five working days without escalation</td>
+</tr>
+<tr class="header">
+<td>Handoffs work</td>
+<td>Check that data engineering outputs match what data science needs, and that model outputs match what engineering must integrate.</td>
+<td>Interfaces and formats are agreed in writing before work starts</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p>Possible conclusions: on track; escalate a specific blocker through the agreed escalation path; or rebalance work between roles.</p>
+<p><em>Example: the 2023 invoice data from client IT was 10 working days late. Conclusion: escalate to the client sponsor with the impact (two-week delay to experiment 5) and a decision request.</em></p>
+<h3 id="expectation-management-do-stakeholders-believe-the-right-thi">6. Expectation management: do stakeholders believe the right things?</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 44%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Check</strong></th>
+<th><strong>How to check</strong></th>
+<th><strong>You can conclude yes when</strong></th>
+</tr>
+<tr class="odd">
+<td>Stakeholders understand AI makes mistakes</td>
+<td>At kickoff and each gate, ask the sponsor directly: “What accuracy do you expect, and what should happen when it is wrong?”</td>
+<td>The sponsor’s answer matches the agreed targets and fallback</td>
+</tr>
+<tr class="header">
+<td>Expectations match evidence</td>
+<td>Compare what stakeholders expect with the latest measured result. Calculate the gap: expected minus actual.</td>
+<td>The gap is small (for example, within about 5 points) or has been explicitly discussed</td>
+</tr>
+<tr class="odd">
+<td>Stakeholders have seen real results</td>
+<td>Hold demos on the client’s own data, including examples the model gets wrong.</td>
+<td>Key stakeholders have seen both good and bad outputs</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p>Possible conclusions: expectations are aligned; or hold an expectation reset session before the next gate if anyone expects near-perfect accuracy or the gap is large.</p>
+<p><em>Example: the finance director expected “about 99%”. Conclusion: reset session showing that 91% precision with human review of uncertain invoices delivers the 40% effort saving, with examples of the errors that review would catch.</em></p>
+<h3 id="risk-and-governance-is-the-ai-safe-fair-and-compliant">7. Risk and governance: is the AI safe, fair and compliant?</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 44%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Check</strong></th>
+<th><strong>How to check</strong></th>
+<th><strong>You can conclude yes when</strong></th>
+</tr>
+<tr class="odd">
+<td>AI-specific risks are identified</td>
+<td>Run a risk workshop using the NIST “Map” function (section 6.2) and the example register in section 4.7. Score each risk: exposure = probability × impact.</td>
+<td>Data, model, bias, privacy, hallucination, drift, cost and adoption risks are all considered</td>
+</tr>
+<tr class="header">
+<td>The regulatory position is known</td>
+<td>Classify the use case (for example, EU AI Act risk tier) and check applicable data protection law with legal.</td>
+<td>Legal has confirmed the classification and obligations</td>
+</tr>
+<tr class="odd">
+<td>Fairness is tested</td>
+<td>Compare outcomes across relevant groups using the disparate impact ratio (section 5.10).</td>
+<td>Results are within agreed limits, or differences are explained and accepted by legal and the business</td>
+</tr>
+<tr class="header">
+<td>Controls are in place</td>
+<td>Review the Responsible AI checklist (section 6.5) and the security and privacy sign-offs.</td>
+<td>All must-have items are closed before users see the system</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p>Possible conclusions: Green (proceed); Amber (proceed with a dated plan for open items); Red (block the gate until resolved).</p>
+<p><em>Example: a privacy review found supplier bank details in the training data. Conclusion: Red until the fields were removed and the model retrained; the gate moved by one week.</em></p>
+<h3 id="reporting-is-the-status-report-true-and-useful">8. Reporting: is the status report true and useful?</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 44%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Check</strong></th>
+<th><strong>How to check</strong></th>
+<th><strong>You can conclude yes when</strong></th>
+</tr>
+<tr class="odd">
+<td>It covers the right dimensions</td>
+<td>Check the report against the RAG criteria in section 5.6: schedule, budget including compute, model performance, data readiness, Responsible AI.</td>
+<td>All five dimensions are rated using the agreed thresholds</td>
+</tr>
+<tr class="header">
+<td>The numbers are traceable</td>
+<td>Pick three numbers at random and trace each one to its source (cloud bill, evaluation report, tracker).</td>
+<td>All three trace correctly, and model metrics come from the test set, not training data</td>
+</tr>
+<tr class="odd">
+<td>Executives can understand it</td>
+<td>Two-minute test: ask a sponsor what the status is and what is needed from them after reading it.</td>
+<td>They restate the status and the decision correctly</td>
+</tr>
+<tr class="header">
+<td>Decisions are explicit</td>
+<td>Check that every issue needing action has a named decision-maker and date.</td>
+<td>Nothing is left as “for information” when it actually needs a decision</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p>Possible conclusions: send the report; or fix it first if any number cannot be traced or the status does not match the thresholds.</p>
+<p><em>Example: a draft showed precision of 94%, but that figure came from training data; on the test set it was 86%. Conclusion: corrected before sending, and the model status changed from Green to Amber.</em></p>
+<h3 id="adoption-and-change-is-it-being-used-and-delivering-value">9. Adoption and change: is it being used, and delivering value?</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 23%"/>
+<col style="width: 44%"/>
+<col style="width: 31%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Check</strong></th>
+<th><strong>How to check</strong></th>
+<th><strong>You can conclude yes when</strong></th>
+</tr>
+<tr class="odd">
+<td>People use it</td>
+<td>Use system logs: active users ÷ target users, and usage per user per day.</td>
+<td>Adoption is at or above the agreed target (for example, 80% of target users weekly)</td>
+</tr>
+<tr class="header">
+<td>People trust it appropriately</td>
+<td>Track the human override rate and sample the overrides to see why.</td>
+<td>The override rate is in the expected range (for example, 5–20%). Very low can mean people approve without checking; very high means a quality or trust problem</td>
+</tr>
+<tr class="odd">
+<td>People are satisfied</td>
+<td>Short surveys, feedback buttons, and observing a few users at work.</td>
+<td>Satisfaction meets target and the top complaints have an action plan</td>
+</tr>
+<tr class="header">
+<td>The benefit is real</td>
+<td>Compare the business measure with the baseline after four to eight weeks of use.</td>
+<td>The measure is moving towards the target at the expected rate</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<p>Possible conclusions: adoption on track; or investigate the cause of low adoption (training, trust, workflow fit or quality) and act on it before scaling to more users.</p>
+<p><em>Example: in the pilot, two of eight AP clerks rarely used the review screen. Observation showed it needed six clicks per invoice. Conclusion: redesign the screen before rollout; adoption reached 100% two weeks later.</em></p>
+<aside class="note"><p class="note-title">The decision pattern behind all nine responsibilities</p><p><strong>1. Agree the criterion in advance:</strong> what “good” looks like, written into the charter or gate pack.</p><p><strong>2. Gather evidence:</strong> measure, test, trace or observe, rather than ask for opinions.</p><p><strong>3. Compare evidence with the criterion:</strong> pass, near-miss or fail.</p><p><strong>4. Choose from defined options:</strong> go, go with conditions, extend, pivot or stop, as fits the responsibility.</p><p><strong>5. Record it:</strong> decision, reason, evidence, owner and date in a decision log.</p></aside>
+<h3 id="decision-log-template">Decision log template</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 9%"/>
+<col style="width: 22%"/>
+<col style="width: 24%"/>
+<col style="width: 19%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Date</strong></th>
+<th><strong>Decision</strong></th>
+<th><strong>Evidence</strong></th>
+<th><strong>Options considered</strong></th>
+<th><strong>Decided by</strong></th>
+<th><strong>Owner of actions</strong></th>
+</tr>
+<tr class="odd">
+<td>Week 7</td>
+<td>Exclude vendor group B from automation in the PoC</td>
+<td>Error analysis: 61% of errors from group B; precision 86% vs 90% target</td>
+<td>Extend 2 weeks; exclude group B; lower threshold</td>
+<td>Client sponsor</td>
+<td>Data science lead</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
 <p class="back"><a href="#contents">Back to contents</a></p><h1 id="phase-1">3. Phase 1: AI fundamentals (Weeks 1–6)</h1>
 <p><strong>Goal:</strong> understand what AI is, its main types, and what it can and cannot do, well enough to discuss it confidently with technical teams and clients.</p>
 <h2 id="schedule-and-sources">3.1 Schedule and sources</h2>
