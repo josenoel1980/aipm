@@ -232,6 +232,80 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 48px;color:var(--muted);fon
 <tbody>
 </tbody>
 </table></div>
+<h2 id="time-and-cost-at-a-glance">Time and cost at a glance</h2>
+<p>Estimated study hours come from the schedule tables in each phase. Most sources are free; the main paid items are optional course certificates and the certification.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 30%"/>
+<col style="width: 9%"/>
+<col style="width: 16%"/>
+<col style="width: 43%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Phase</strong></th>
+<th><strong>Weeks</strong></th>
+<th><strong>Estimated hours</strong></th>
+<th><strong>Paid items (optional unless stated)</strong></th>
+</tr>
+<tr class="odd">
+<td>1. AI fundamentals</td>
+<td>6</td>
+<td>20–24</td>
+<td>Coursera certificates, if wanted</td>
+</tr>
+<tr class="header">
+<td>2. AI project lifecycle</td>
+<td>5</td>
+<td>18–21</td>
+<td>Prediction Machines (book)</td>
+</tr>
+<tr class="odd">
+<td>3. Metrics and reporting</td>
+<td>3</td>
+<td>15–17</td>
+<td>None</td>
+</tr>
+<tr class="header">
+<td>4. Responsible AI and governance</td>
+<td>4</td>
+<td>16–17</td>
+<td>IAPP AIGP (advanced, later)</td>
+</tr>
+<tr class="odd">
+<td>5. Projects, skills and agents</td>
+<td>4</td>
+<td>18–20</td>
+<td>Depends on your Claude and Copilot licences</td>
+</tr>
+<tr class="header">
+<td>6. RAG and token optimisation</td>
+<td>4</td>
+<td>16–17</td>
+<td>DeepLearning.AI certificate, if wanted</td>
+</tr>
+<tr class="odd">
+<td>7. Hands-on practice</td>
+<td>4</td>
+<td>16–20</td>
+<td>Co-Intelligence (book)</td>
+</tr>
+<tr class="header">
+<td>8. Certification and experience</td>
+<td>8</td>
+<td>35–37</td>
+<td>PMI-CPMAI prep course and exam (required for the credential); Azure or AWS exam if chosen</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td>38</td>
+<td>About 155–175</td>
+<td>Check current prices on the official sites</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
 <p class="back"><a href="#contents">Back to contents</a></p><h1 id="ai-pm-role">2. What an AI project manager does</h1>
 <p>An AI project manager does everything a good project manager does — scope, plan, coordinate, manage risk, report, and deliver value — but on projects where the outcome is uncertain until it is tested, where data is a critical dependency, and where the product keeps changing after launch. The job is less about tracking tasks and more about managing uncertainty, making evidence-based go/no-go decisions, and translating between technical teams and business stakeholders.</p>
 <h2 id="how-ai-projects-differ-from-traditional-projects">2.1 How AI projects differ from traditional projects</h2>
@@ -962,6 +1036,16 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 48px;color:var(--muted);fon
 <td>Automated retraining when drift is detected</td>
 </tr>
 <tr class="header">
+<td>Prompt injection</td>
+<td>Hidden or malicious instructions in input that make an AI ignore its rules</td>
+<td>An email tells an AI assistant to forward confidential files</td>
+</tr>
+<tr class="odd">
+<td>MCP (Model Context Protocol)</td>
+<td>An open standard for connecting AI apps to tools and data sources</td>
+<td>How Claude connectors link to systems such as Microsoft 365</td>
+</tr>
+<tr class="header">
 <td>Proof of concept (PoC)</td>
 <td>Small experiment to test feasibility</td>
 <td>8 weeks to see if 90% accuracy is achievable</td>
@@ -1352,6 +1436,62 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 48px;color:var(--muted);fon
 <li><p>Involve end users in testing from the PoC stage so they help shape the tool rather than receive it.</p></li>
 <li><p>Plan training, process changes and support as project deliverables, not afterthoughts.</p></li>
 </ul>
+<h2 id="commercials-and-contracts-for-ai-projects">4.10 Commercials and contracts for AI projects</h2>
+<p>In a services company, how an AI project is priced and contracted matters as much as how it is planned. Uncertain outcomes, client data dependencies and ongoing running costs all need to be reflected in the commercial model and the contract.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 24%"/>
+<col style="width: 37%"/>
+<col style="width: 37%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Pricing model</strong></th>
+<th><strong>Best fit</strong></th>
+<th><strong>Risk to watch</strong></th>
+</tr>
+<tr class="odd">
+<td>Time and materials</td>
+<td>Discovery and proof of concept, where the outcome is uncertain</td>
+<td>Client may see open-ended cost; use a capped budget and time-box</td>
+</tr>
+<tr class="header">
+<td>Fixed price per stage</td>
+<td>Each stage priced separately with a gate before the next</td>
+<td>Do not fix the price of later stages until the PoC has produced evidence</td>
+</tr>
+<tr class="odd">
+<td>Fixed price for the whole project</td>
+<td>Rarely suitable for AI</td>
+<td>Supplier carries the risk that the model cannot reach the target</td>
+</tr>
+<tr class="header">
+<td>Outcome-based</td>
+<td>After a pilot has proven the benefit and baseline</td>
+<td>Needs a measured baseline and agreed measurement method</td>
+</tr>
+<tr class="odd">
+<td>Managed service</td>
+<td>Running, monitoring and retraining after go-live</td>
+<td>Define who pays model and cloud running costs as usage grows</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<h3 id="contract-checklist-for-ai-work">Contract checklist for AI work</h3>
+<ul>
+<li><p><strong>Acceptance criteria:</strong> tied to the frozen test set and agreed metrics, not to “the model works”.</p></li>
+<li><p><strong>Performance commitment:</strong> targets in a PoC are usually best-effort goals; firm service levels belong in production.</p></li>
+<li><p><strong>Client dependencies:</strong> data, access, domain experts and decisions, each with dates and the impact if late.</p></li>
+<li><p><strong>Change control:</strong> covers scope changes caused by data findings, not only stakeholder requests.</p></li>
+<li><p><strong>Intellectual property:</strong> who owns trained models, prompts, skills, fine-tuned weights, embeddings and evaluation sets.</p></li>
+<li><p><strong>Third-party AI services:</strong> which model or platform is used, whose licence and terms apply, and who pays usage costs.</p></li>
+<li><p><strong>Data protection:</strong> a data processing agreement, data location, retention and deletion.</p></li>
+<li><p><strong>Responsible AI obligations:</strong> testing, human oversight and documentation, especially for high-risk uses.</p></li>
+<li><p><strong>Liability and exit:</strong> responsibility for errors made by the AI, and handover of models and data at the end.</p></li>
+</ul>
+<aside class="note"><p class="note-title">Example: invoice AI commercial structure</p><p>Discovery and PoC as time and materials with a cap; the PoC target is a best-effort goal measured on the frozen test set. The pilot is fixed price, agreed only after the PoC gate. Production rollout is fixed price with service levels, and running costs are passed through to the client at cost with a monthly report.</p><p>Always use your company’s commercial and legal templates and involve those teams; this checklist helps you ask the right questions but is not legal advice.</p></aside>
 <h3 id="practice-exercise-1">Practice exercise</h3>
 <p>Take a project you have managed and redesign it as if it included an AI component. Write a one-to-two page charter covering: problem statement, AI type, data needed, model and business targets, stages with exit criteria, team roles, top five risks, and how adoption will be managed. Appendix A shows a completed example to compare against.</p>
 <h3 id="checkpoint-1">Checkpoint</h3>
@@ -2780,6 +2920,12 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 48px;color:var(--muted);fon
 <td><a href="https://www.microsoft.com/en-us/ai/responsible-ai" rel="noopener" target="_blank">Microsoft Responsible AI</a></td>
 <td>2</td>
 </tr>
+<tr class="header">
+<td>18</td>
+<td>Security risks specific to LLM applications</td>
+<td><a href="https://genai.owasp.org/" rel="noopener" target="_blank">OWASP Top 10 for LLM Applications</a></td>
+<td>1</td>
+</tr>
 </thead>
 <tbody>
 </tbody>
@@ -2915,6 +3061,81 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 48px;color:var(--muted);fon
 <tbody>
 </tbody>
 </table></div>
+<h2 id="ai-security-for-project-managers">6.6 AI security for project managers</h2>
+<p>Generative AI and agents introduce security risks that traditional security testing may not cover. The OWASP Top 10 for LLM Applications (2025) is the most widely used list. You do not need to fix these yourself, but you should make sure each one is assessed and that security testing for them is in the plan.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 26%"/>
+<col style="width: 34%"/>
+<col style="width: 38%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Risk</strong></th>
+<th><strong>Plain meaning</strong></th>
+<th><strong>What the PM makes sure happens</strong></th>
+</tr>
+<tr class="odd">
+<td>LLM01 Prompt injection</td>
+<td>Instructions hidden in input or retrieved content make the AI ignore its rules</td>
+<td>Testing with malicious inputs; agents treat retrieved content as data; approval before actions</td>
+</tr>
+<tr class="header">
+<td>LLM02 Sensitive information disclosure</td>
+<td>The AI reveals personal or confidential data</td>
+<td>Data minimisation, masking, output filtering and access controls</td>
+</tr>
+<tr class="odd">
+<td>LLM03 Supply chain</td>
+<td>Risks from third-party models, data, plugins or libraries</td>
+<td>Approved vendors and models; review of third-party components</td>
+</tr>
+<tr class="header">
+<td>LLM04 Data and model poisoning</td>
+<td>Tampered training or source data corrupts behaviour</td>
+<td>Controlled data sources and change tracking</td>
+</tr>
+<tr class="odd">
+<td>LLM05 Improper output handling</td>
+<td>AI output is passed to other systems without checks</td>
+<td>Validation before output is used by other systems</td>
+</tr>
+<tr class="header">
+<td>LLM06 Excessive agency</td>
+<td>An agent has more permissions or autonomy than it needs</td>
+<td>Least privilege, action limits and human approval for consequential actions</td>
+</tr>
+<tr class="odd">
+<td>LLM07 System prompt leakage</td>
+<td>Hidden instructions are exposed</td>
+<td>No secrets or credentials in prompts; rules enforced in code</td>
+</tr>
+<tr class="header">
+<td>LLM08 Vector and embedding weaknesses</td>
+<td>Weaknesses in RAG storage and retrieval, such as permissions not enforced</td>
+<td>Permission-aware retrieval and security testing of the RAG index</td>
+</tr>
+<tr class="odd">
+<td>LLM09 Misinformation</td>
+<td>Confident but false output that people rely on</td>
+<td>Grounding, citations, evaluation sets and human review</td>
+</tr>
+<tr class="header">
+<td>LLM10 Unbounded consumption</td>
+<td>Uncontrolled usage drives up cost or overloads the service</td>
+<td>Rate limits, budgets and cost alerts (see Phase 6)</td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<h3 id="pm-actions">PM actions</h3>
+<ul>
+<li><p>Add these risks to the risk register at kickoff and review them at each gate.</p></li>
+<li><p>Plan security testing, including prompt-injection and data-leakage tests (“red-teaming”), before users see the system.</p></li>
+<li><p>For agents, document every tool and permission, and justify each one against the agent’s purpose.</p></li>
+<li><p>Include the security team’s sign-off in the gate criteria for pilot and production.</p></li>
+</ul>
 <h3 id="practice-exercise-2">Practice exercise</h3>
 <p>Create your own Responsible AI checklist for project kickoff and gate reviews, then complete it for the project in your Phase 2 charter. Classify that project under the EU AI Act risk tiers and note what obligations would apply.</p>
 <h3 id="checkpoint-3">Checkpoint</h3>
@@ -3395,6 +3616,11 @@ update, steering committee update or project RAG summary.
 <td>Use only company-approved tools and licences</td>
 </tr>
 <tr class="header">
+<td>Agent acts on untrusted content (emails, web pages, documents)</td>
+<td>Prompt injection can trigger unintended actions</td>
+<td>Treat retrieved content as data; require approval for actions (see section 6.6)</td>
+</tr>
+<tr class="odd">
 <td>No owner after launch</td>
 <td>Agent becomes outdated</td>
 <td>Name an owner; review instructions and knowledge monthly</td>
@@ -4316,6 +4542,110 @@ update, steering committee update or project RAG summary.
 <li><p>How do you make sure an AI solution is used responsibly and complies with regulations?</p></li>
 <li><p>How would you decide between building a custom model and using an existing AI service?</p></li>
 <li><p>How do you estimate and control the running costs of a generative AI solution?</p></li>
+<li><p>How would you reduce the security risks of an AI agent that can send emails or update records?</p></li>
+<li><p>How would you structure the commercial model for an AI proof of concept?</p></li>
+<li><p>A RAG assistant gives wrong answers. How would you find out whether retrieval or generation is the problem?</p></li>
+</ul>
+<h2 id="readiness-self-assessment">10.7 Readiness self-assessment</h2>
+<p>Rate yourself at the start of the plan, at Week 18 and at the end. Use the levels: 1 = aware of it; 2 = can explain it; 3 = can apply it with guidance; 4 = can apply it independently and guide others. Aim for at least 3 on every skill by Week 38.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 51%"/>
+<col style="width: 11%"/>
+<col style="width: 11%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Skill</strong></th>
+<th><strong>Phase</strong></th>
+<th><strong>Start</strong></th>
+<th><strong>Week 18</strong></th>
+<th><strong>Week 38</strong></th>
+</tr>
+<tr class="odd">
+<td>Explain AI, ML and generative AI concepts to stakeholders</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="header">
+<td>Scope an AI project with stages, gates and data readiness checks</td>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Structure the commercial model and contract for AI work</td>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="header">
+<td>Define and report AI metrics, EVM and the business case</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Identify and control responsible AI and security risks</td>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="header">
+<td>Build and test projects, skills and agents in Claude and Copilot</td>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Plan and evaluate a RAG solution and estimate running costs</td>
+<td>6</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="header">
+<td>Use AI tools reliably and critically in daily PM work</td>
+<td>7</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Make and record evidence-based go/no-go decisions</td>
+<td>2, 3, 8</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="header">
+<td>Explain your AI experience with examples in an interview</td>
+<td>8</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table></div>
+<h2 id="staying-current-after-the-plan">10.8 Staying current after the plan</h2>
+<p>AI tools, regulations and best practices change every few months. After Week 38, keep about one hour a week for:</p>
+<ul>
+<li><p><strong>Reading:</strong> The Batch newsletter, and the news pages of the AI vendors your projects use.</p></li>
+<li><p><strong>Trying:</strong> one new feature or technique a month in Claude or Copilot, logged in your AI usage log.</p></li>
+<li><p><strong>Connecting:</strong> your company’s AI community or centre of excellence, and PMI chapter events on AI.</p></li>
+<li><p><strong>Refreshing:</strong> CPMAI requires 30 PDUs every three years; many free PMI AI courses earn PDUs.</p></li>
+<li><p><strong>Updating:</strong> your portfolio and CV with each new AI project, metric and decision you lead.</p></li>
 </ul>
 <p class="back"><a href="#contents">Back to contents</a></p><h1 id="sources">11. Complete source library</h1>
 <p>All links were checked in December 2026. Where a course sits inside a hub page, search for its name on that page. Coursera courses usually offer free and paid options; check the course page for current terms.</p>
@@ -4417,166 +4747,171 @@ update, steering committee update or project RAG summary.
 <td>Free</td>
 </tr>
 <tr class="header">
+<td><a href="https://genai.owasp.org/" rel="noopener" target="_blank">OWASP Top 10 for LLM Applications</a></td>
+<td>4</td>
+<td>Free</td>
+</tr>
+<tr class="odd">
 <td><a href="https://iapp.org/certify/aigp/" rel="noopener" target="_blank">IAPP AIGP certification</a></td>
 <td>4 (optional)</td>
 <td>Paid</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://www.pmi.org/shop/p-/elearning/practical-application-of-generative-ai-for-project-managers/el173" rel="noopener" target="_blank">PMI: Practical Application of GenAI for PMs</a></td>
 <td>7</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://www.coursera.org/learn/google-ai-essentials" rel="noopener" target="_blank">Google AI Essentials (Coursera)</a></td>
 <td>7</td>
 <td>Free / paid options</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://www.deeplearning.ai/short-courses/ai-python-for-beginners/" rel="noopener" target="_blank">AI Python for Beginners</a></td>
 <td>7 (optional)</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://www.pmi.org/certifications/ai-project-management-cpmai" rel="noopener" target="_blank">PMI-CPMAI certification</a></td>
 <td>8</td>
 <td>Paid</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/" rel="noopener" target="_blank">Microsoft Azure AI Fundamentals (AI-901)</a></td>
 <td>8</td>
 <td>Free training; paid exam</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://aws.amazon.com/certification/certified-ai-practitioner/" rel="noopener" target="_blank">AWS Certified AI Practitioner</a></td>
 <td>8</td>
 <td>Paid exam</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://skillbuilder.aws/" rel="noopener" target="_blank">AWS Skill Builder</a></td>
 <td>8</td>
 <td>Free and paid</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://anthropic.skilljar.com/" rel="noopener" target="_blank">Anthropic Academy (free courses)</a></td>
 <td>5 (and earlier)</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://anthropic.skilljar.com/introduction-to-agent-skills" rel="noopener" target="_blank">Anthropic Academy: Introduction to agent skills</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" rel="noopener" target="_blank">Claude: Create and manage projects</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills" rel="noopener" target="_blank">Claude: How to create custom skills</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://claude.com/docs/skills/how-to" rel="noopener" target="_blank">Claude docs: Creating custom skills</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://github.com/anthropics/skills" rel="noopener" target="_blank">Anthropic example skills (GitHub)</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" rel="noopener" target="_blank">Claude: Get started with Cowork</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" rel="noopener" target="_blank">Claude: Schedule recurring tasks in Cowork</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-notebooks" rel="noopener" target="_blank">Copilot Notebooks: Get started</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://learn.microsoft.com/en-us/training/modules/copilot-chat-notebooks/" rel="noopener" target="_blank">Microsoft Learn: Copilot Notebooks module</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://learn.microsoft.com/plugins/build-copilot-chat-skills" rel="noopener" target="_blank">Microsoft: Build skills for Copilot Chat</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://learn.microsoft.com/plugins/agent-builder-add-skills" rel="noopener" target="_blank">Microsoft: Add skills in Agent Builder</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder" rel="noopener" target="_blank">Microsoft: Agent Builder in Microsoft 365 Copilot</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience" rel="noopener" target="_blank">Microsoft: Agent Builder vs. Copilot Studio</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://learn.microsoft.com/en-us/training/modules/scale-work-creating-ai-agents/" rel="noopener" target="_blank">Microsoft Learn: Create AI agents (no-code)</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/" rel="noopener" target="_blank">Microsoft Copilot Studio documentation</a></td>
 <td>5</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://www.ibm.com/topics/retrieval-augmented-generation" rel="noopener" target="_blank">IBM: What is RAG? (article)</a></td>
 <td>6</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://www.coursera.org/learn/retrieval-augmented-generation-rag" rel="noopener" target="_blank">DeepLearning.AI: Retrieval Augmented Generation (Coursera)</a></td>
 <td>6</td>
 <td>Free / paid options</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://anthropic.com/news/contextual-retrieval" rel="noopener" target="_blank">Anthropic: Introducing Contextual Retrieval</a></td>
 <td>6</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://docs.ragas.io/en/stable/" rel="noopener" target="_blank">Ragas: RAG evaluation framework docs</a></td>
 <td>6</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://support.anthropic.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects" rel="noopener" target="_blank">Claude: RAG for projects</a></td>
 <td>6</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-caching" rel="noopener" target="_blank">Claude docs: Prompt caching</a></td>
 <td>6</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener" target="_blank">Claude docs: Pricing (caching and batch)</a></td>
 <td>6</td>
 <td>Free</td>
 </tr>
-<tr class="odd">
+<tr class="header">
 <td><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management" rel="noopener" target="_blank">Microsoft: Copilot Studio billing rates (Copilot Credits)</a></td>
 <td>6</td>
 <td>Free</td>
 </tr>
-<tr class="header">
+<tr class="odd">
 <td><a href="https://www.deeplearning.ai/the-batch/" rel="noopener" target="_blank">The Batch newsletter</a></td>
 <td>Ongoing</td>
 <td>Free</td>
@@ -4816,7 +5151,7 @@ update, steering committee update or project RAG summary.
 </tr>
 <tr class="header">
 <td>14</td>
-<td>Power BI + dashboard + status report</td>
+<td>Formula reference + Power BI dashboard + status report</td>
 <td><input aria-label="Week 14 study done" data-key="w14-study" type="checkbox"/></td>
 <td><input aria-label="Week 14 practice done" data-key="w14-practice" type="checkbox"/></td>
 <td></td>
@@ -4844,7 +5179,7 @@ update, steering committee update or project RAG summary.
 </tr>
 <tr class="header">
 <td>18</td>
-<td>PAIR + Microsoft RAI + checklist</td>
+<td>PAIR + Microsoft RAI + OWASP LLM Top 10 + checklist</td>
 <td><input aria-label="Week 18 study done" data-key="w18-study" type="checkbox"/></td>
 <td><input aria-label="Week 18 practice done" data-key="w18-practice" type="checkbox"/></td>
 <td></td>
